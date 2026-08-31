@@ -1,0 +1,25 @@
+{
+  "name": "Buchgeflüster — Bücherreviews",
+  "short_name": "Buchgeflüster",
+  "description": "Persönliche Bücherreviews und Leseempfehlungen.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#3a2b22",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <title>Buchgeflüster — persönliche Bücherreviews</title>
+  <meta name="description" content="Ehrliche, persönliche Rezensionen zu Romanen, Sachbüchern und allem, was gerade auf dem Nachttisch liegt." />
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">Persönlicher Lese-Blog</p>
+        <h1>Bücher, über die es sich zu reden lohnt.</h1>
+        <p class="hero-lead">
+          Hier schreibe ich auf, was ich gerade gelesen habe — ehrlich, ohne
+          Punkteschema und ohne Werbung. Manchmal Klassiker, manchmal ein
+          spontaner Fund aus dem Buchladen um die Ecke.
+        </p>
+      </div>
+      <img class="hero-img" src="/assets/hero.jpg" alt="Gestapelte Bücher mit einer Leselampe in warmem Licht" />
+    </div>
+  </section>
+
+  <main class="wrap">
+    <h2 class="section-title">Neueste Beiträge</h2>
+    <div class="post-grid">
+      <% posts.forEach(function(post) { %>
+      <article class="post-card">
+        <a href="/beitrag/<%= post.slug %>" class="post-card-link">
+          <div class="cover" style="background: linear-gradient(155deg, <%= post.cover.from %>, <%= post.cover.to %>);">
+            <span class="cover-genre"><%= post.genre %></span>
+            <span class="cover-title"><%= post.title %></span>
+            <span class="cover-author">von <%= post.author %></span>
+          </div>
+          <div class="post-card-body">
+            <div class="post-meta">
+              <span class="rating" aria-label="<%= post.rating %> von 5 Sternen">
+                <% for (let i = 1; i <= 5; i++) { %><span class="star <%= i <= post.rating ? 'filled' : '' %>">★</span><% } %>
+              </span>
+              <time datetime="<%= post.date %>"><%= formatDate(post.date) %></time>
+            </div>
+            <h3><%= post.title %></h3>
+            <p class="excerpt"><%= post.excerpt %></p>
+            <span class="read-more">Weiterlesen →</span>
+          </div>
+        </a>
+      </article>
+      <% }); %>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

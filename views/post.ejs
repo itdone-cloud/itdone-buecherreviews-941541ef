@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <title><%= post.title %> von <%= post.author %> — Buchgeflüster</title>
+  <meta name="description" content="<%= post.excerpt %>" />
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="wrap article-wrap">
+    <a href="/" class="back-link">← Alle Beiträge</a>
+
+    <article class="article">
+      <div class="cover cover-large" style="background: linear-gradient(155deg, <%= post.cover.from %>, <%= post.cover.to %>);">
+        <span class="cover-genre"><%= post.genre %></span>
+        <span class="cover-title"><%= post.title %></span>
+        <span class="cover-author">von <%= post.author %></span>
+      </div>
+
+      <header class="article-header">
+        <div class="post-meta">
+          <span class="rating" aria-label="<%= post.rating %> von 5 Sternen">
+            <% for (let i = 1; i <= 5; i++) { %><span class="star <%= i <= post.rating ? 'filled' : '' %>">★</span><% } %>
+          </span>
+          <time datetime="<%= post.date %>"><%= formatDate(post.date) %></time>
+        </div>
+        <h1><%= post.title %></h1>
+        <p class="article-author">von <%= post.author %> &middot; Genre: <%= post.genre %></p>
+      </header>
+
+      <div class="article-body">
+        <%- post.content %>
+      </div>
+    </article>
+
+    <nav class="post-nav">
+      <% if (prev) { %>
+      <a href="/beitrag/<%= prev.slug %>" class="post-nav-link prev">
+        <span class="post-nav-label">← Neuerer Beitrag</span>
+        <span class="post-nav-title"><%= prev.title %></span>
+      </a>
+      <% } else { %><span></span><% } %>
+      <% if (next) { %>
+      <a href="/beitrag/<%= next.slug %>" class="post-nav-link next">
+        <span class="post-nav-label">Älterer Beitrag →</span>
+        <span class="post-nav-title"><%= next.title %></span>
+      </a>
+      <% } %>
+    </nav>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
